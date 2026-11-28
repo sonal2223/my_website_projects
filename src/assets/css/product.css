@@ -1,0 +1,255 @@
+
+/* DESTINATION BANNER */
+.destination-banner {
+    background-color: #164b35;
+    color: white;
+    text-align: center;
+    padding: 75px 20px;
+}
+
+.destination-banner h1 {
+    font-size: 40px;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+.destination-banner p {
+    font-size: 17px;
+    color: #e5eee8;
+    margin-bottom: 25px;
+}
+
+.destination-banner-btn {
+    display: inline-block;
+    background-color: #ffcf57;
+    color: #164b35;
+    padding: 12px 25px;
+    border-radius: 5px;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.destination-banner-btn:hover {
+    background-color: white;
+    color: #164b35;
+}
+
+/* INTRODUCTION */
+.destination-intro {
+    background-color: #eaf4f8;
+    padding: 50px 0 30px;
+}
+
+.destination-subtitle {
+    color: #28769a;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.destination-intro h2 {
+    color: #194b68;
+    font-size: 32px;
+    font-weight: bold;
+    margin: 15px 0;
+}
+
+.destination-intro p {
+    max-width: 700px;
+    margin: auto;
+    color: #666;
+    line-height: 1.8;
+    font-size: 15px;
+}
+
+/* DESTINATION LIST */
+.destination-list {
+    padding: 50px 0;
+    background-color: #f4f8fa;
+}
+
+/* PLACE CARD */
+.place-card {
+    height: 100%;
+    background-color: white;
+    border: 1px solid #dce6eb;
+    border-radius: 8px;
+    overflow: hidden;
+    transition: 0.3s;
+}
+
+.place-card:hover {
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.10);
+    transform: translateY(-4px);
+}
+
+/* PLACE IMAGE */
+.place-image-wrapper {
+    width: 100%;
+    height: 250px;
+    overflow: hidden;
+}
+
+.place-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: 0.4s;
+}
+
+.place-card:hover .place-image {
+    transform: scale(1.04);
+}
+
+/* PLACE CONTENT */
+.place-content {
+    padding: 22px;
+}
+
+.place-location {
+    color: #28769a;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.place-content h3 {
+    color: #194b68;
+    font-size: 25px;
+    font-weight: bold;
+    margin: 12px 0;
+}
+
+.place-description {
+    color: #666;
+    font-size: 14px;
+    line-height: 1.7;
+    min-height: 48px;
+}
+
+/* HIGHLIGHTS */
+.place-highlights {
+    margin: 18px 0;
+}
+
+.place-highlights h6 {
+    color: #194b68;
+    font-weight: bold;
+    margin-bottom: 12px;
+}
+
+.highlight-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.highlight-list span {
+    background-color: #eaf4f8;
+    color: #194b68;
+    padding: 7px 12px;
+    border-radius: 4px;
+    font-size: 12px;
+}
+
+/* BEST TIME */
+.best-time {
+    color: #555;
+    font-size: 13px;
+    margin: 18px 0;
+}
+
+.best-time strong {
+    color: #194b68;
+}
+
+/* BUTTON */
+.place-btn {
+    display: inline-block;
+    background-color: #164b35;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.place-btn:hover {
+    background-color: #ffcf57;
+    color: #164b35;
+}
+
+/* CTA SECTION */
+.destination-cta {
+    background-color: #eaf4f8;
+    padding: 55px 20px;
+}
+
+.destination-cta h2 {
+    color: #194b68;
+    font-size: 30px;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+.destination-cta p {
+    color: #666;
+    font-size: 15px;
+    margin-bottom: 25px;
+}
+
+.destination-cta-btn {
+    display: inline-block;
+    background-color: #164b35;
+    color: white;
+    padding: 12px 28px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.destination-cta-btn:hover {
+    background-color: #ffcf57;
+    color: #164b35;
+}
+
+/* RESPONSIVE DESIGN */
+@media (max-width: 768px) {
+
+    .destination-banner {
+        padding: 50px 15px;
+    }
+
+    .destination-banner h1 {
+        font-size: 30px;
+    }
+
+    .destination-banner p {
+        font-size: 15px;
+    }
+
+    .destination-intro {
+        padding: 35px 15px;
+    }
+
+    .destination-intro h2 {
+        font-size: 26px;
+    }
+
+    .destination-list {
+        padding: 30px 0;
+    }
+
+    .place-image-wrapper {
+        height: 220px;
+    }
+
+    .place-content h3 {
+        font-size: 22px;
+    }
+
+    .destination-cta h2 {
+        font-size: 25px;
+    }
+
+}

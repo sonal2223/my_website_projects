@@ -1,0 +1,151 @@
+/* Gallery Banner */
+.gallery-banner {
+    background-color: #164b35;
+    color: white;
+    padding: 75px 20px;
+}
+
+.gallery-banner h1 {
+    font-size: 42px;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+.gallery-banner p {
+    font-size: 17px;
+    color: #e5eee8;
+    margin-bottom: 0;
+}
+
+/* Gallery Introduction */
+.gallery-intro {
+    background-color: #eaf4f8;
+    padding: 55px 20px 35px;
+}
+
+.gallery-subtitle {
+    color: #28769a;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.gallery-intro h2 {
+    color: #194b68;
+    font-size: 32px;
+    font-weight: bold;
+    margin: 12px 0;
+}
+
+.gallery-intro p {
+    color: #555;
+    font-size: 16px;
+    max-width: 650px;
+    margin: auto;
+    line-height: 1.7;
+}
+
+/* Gallery Section */
+.gallery-section {
+    background-color: white;
+    padding: 50px 0 65px;
+}
+
+.gallery-card {
+    position: relative;
+    height: 250px;
+    overflow: hidden;
+    border-radius: 12px;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+
+.gallery-card-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+}
+
+.gallery-card:hover .gallery-card-image {
+    transform: scale(1.1);
+}
+
+.gallery-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 35px 15px 15px;
+    color: white;
+    background: linear-gradient(transparent, rgba(0, 0, 0, 0.8));
+}
+
+.gallery-overlay span {
+    background-color: #ffcf57;
+    color: #164b35;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+.gallery-overlay h5 {
+    margin: 12px 0 0;
+    font-size: 17px;
+    font-weight: bold;
+}
+
+/* Gallery CTA */
+.gallery-cta {
+    background-color: #eaf4f8;
+    padding: 55px 20px;
+}
+
+.gallery-cta h2 {
+    color: #194b68;
+    font-size: 30px;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+.gallery-cta p {
+    color: #555;
+    font-size: 16px;
+    margin-bottom: 25px;
+}
+
+.gallery-cta-btn {
+    display: inline-block;
+    background-color: #164b35;
+    color: white;
+    padding: 12px 30px;
+    border-radius: 25px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.gallery-cta-btn:hover {
+    background-color: #ffcf57;
+    color: #164b35;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .gallery-banner h1 {
+        font-size: 32px;
+    }
+
+    .gallery-intro h2 {
+        font-size: 26px;
+    }
+
+    .gallery-card {
+        height: 220px;
+    }
+
+    .gallery-cta h2 {
+        font-size: 25px;
+    }
+}

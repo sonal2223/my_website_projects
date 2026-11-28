@@ -1,0 +1,85 @@
+
+.hill-header {
+    background-color: #164b35;
+    padding: 12px 25px;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+}
+
+.hill-header nav {
+    min-height: 52px;
+}
+
+.hill-logo {
+    color: white;
+    font-size: 25px;
+    font-weight: bold;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.hill-logo:hover {
+    color: #ffcf57;
+}
+
+.hill-nav-links {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    margin: auto;
+}
+
+.hill-nav-links a {
+    color: white;
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: 600;
+    padding: 12px 5px;
+}
+
+.hill-nav-links a:hover,
+.hill-nav-links a.active {
+    color: #ffcf57;
+    border-bottom: 2px solid #ffcf57;
+}
+
+.plan-btn {
+    background: #ffcf57;
+    color: #164b35;
+    padding: 12px 25px;
+    border-radius: 30px;
+    font-weight: bold;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.plan-btn:hover {
+    background: white;
+    color: #164b35;
+}
+
+@media (max-width: 768px) {
+    .hill-header nav {
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .hill-nav-links {
+        order: 3;
+        width: 100%;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .hill-logo {
+        font-size: 21px;
+    }
+
+    .plan-btn {
+        margin-left: auto;
+        padding: 9px 15px;
+    }
+}
