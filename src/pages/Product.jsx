@@ -1,4 +1,4 @@
-
+import { useState } from "react";
 import { Link } from "react-router-dom";
 
 import hill1 from "../assets/hill1.jpg";
@@ -7,52 +7,65 @@ import hill3 from "../assets/hill3.jpg";
 import hill4 from "../assets/hill4.jpg";
 
 import "../assets/css/product.css";
+import "../assets/css/modal.css";
 
 const Product = () => {
 
-    const destinations = [
-        {
-            id: 1,
-            name: "Manali",
-            location: "Himachal Pradesh, India",
-            image: hill2,
-            description:
-                "Enjoy beautiful snow-covered mountains, peaceful valleys and exciting adventure activities.",
-            highlights: ["Snowfall", "Adventure", "Mountain Views"],
-            bestTime: "October – February"
-        },
-        {
-            id: 2,
-            name: "Mahabaleshwar",
-            location: "Maharashtra, India",
-            image: hill3,
-            description:
-                "Explore beautiful viewpoints, strawberry farms, waterfalls and green landscapes.",
-            highlights: ["Strawberry Farms", "Waterfalls", "Viewpoints"],
-            bestTime: "October – June"
-        },
-        {
-            id: 3,
-            name: "Munnar",
-            location: "Kerala, India",
-            image: hill4,
-            description:
-                "Relax among beautiful tea plantations, misty hills and peaceful natural surroundings.",
-            highlights: ["Tea Gardens", "Nature", "Photography"],
-            bestTime: "September – March"
-        },
-        {
-            id: 4,
-            name: "Ooty",
-            location: "Tamil Nadu, India",
-            image: hill1,
-            description:
-                "Discover beautiful gardens, green mountains, scenic lakes and pleasant weather.",
-            highlights: ["Botanical Gardens", "Lakes", "Toy Train"],
-            bestTime: "October – June"
-        }
-    ];
+    const [selectedPlace, setSelectedPlace] = useState(null);
+    const [step, setStep] = useState("details");
 
+    const closeModal = () => {
+        setSelectedPlace(null);
+        setStep("details");
+    };
+
+    const handleSubmit = (e) => {
+        e.preventDefault();
+        setStep("done");
+    };
+
+        const destinations = [
+    {
+        id: 1,
+        name: "Manali",
+        location: "Himachal Pradesh, India",
+        image: hill3,
+        description:
+            "Experience snow-covered mountains, beautiful valleys and adventurous activities.",
+        highlights: ["Solang Valley", "Rohtang Pass", "Hadimba Temple"],
+        bestTime: "October – June"
+    },
+    {
+        id: 2,
+        name: "Goa",
+        location: "Goa, India",
+        image: hill2,
+        description:
+            "Enjoy beautiful beaches, vibrant nightlife, water sports and Portuguese heritage.",
+        highlights: ["Baga Beach", "Fort Aguada", "Calangute Beach"],
+        bestTime: "November – February"
+    },
+    {
+        id: 3,
+        name: "Jaipur",
+        location: "Rajasthan, India",
+        image: hill4,
+        description:
+            "Explore royal palaces, historic forts, colorful markets and rich Rajasthani culture.",
+        highlights: ["Hawa Mahal", "Amber Fort", "City Palace"],
+        bestTime: "October – March"
+    },
+    {
+        id: 4,
+        name: "Kashmir",
+        location: "Jammu and Kashmir, India",
+        image: hill1,
+        description:
+            "Discover breathtaking mountains, peaceful lakes, gardens and scenic landscapes.",
+        highlights: ["Dal Lake", "Gulmarg", "Pahalgam"],
+        bestTime: "March – October"
+    }
+];
     return (
         <>
             {/* DESTINATION BANNER */}
@@ -71,24 +84,7 @@ const Product = () => {
                 </div>
             </section>
 
-            {/* INTRODUCTION */}
-            <section className="destination-intro">
-                <div className="container text-center">
-
-                    <span className="destination-subtitle">
-                        DISCOVER BEAUTIFUL PLACES
-                    </span>
-
-                    <h2>Popular Hill Destinations</h2>
-
-                    <p>
-                        From snowy mountains to green valleys and peaceful
-                        tea gardens, explore some of the most beautiful
-                        hill stations in India.
-                    </p>
-
-                </div>
-            </section>
+            
 
             {/* DESTINATION CARDS */}
             <section className="destination-list">
@@ -138,12 +134,13 @@ const Product = () => {
                                             <strong> {place.bestTime}</strong>
                                         </p>
 
-                                        <Link
-                                            to="/contact"
-                                            className="place-btn"
+                                        <button
+                                            type="button"
+                                            className="place-btn enquiry-btn"
+                                            onClick={() => setSelectedPlace(place)}
                                         >
                                             Plan Your Visit →
-                                        </Link>
+                                        </button>
 
                                     </div>
 
@@ -174,6 +171,100 @@ const Product = () => {
 
                 </div>
             </section>
+
+            {/* DESTINATION MODAL */}
+            {selectedPlace && (
+                <div className="modal-overlay" onClick={closeModal}>
+                    <div className="modal-box" onClick={(e) => e.stopPropagation()}>
+
+                        <button
+                            type="button"
+                            className="modal-close"
+                            aria-label="Close"
+                            onClick={closeModal}
+                        >
+                            ×
+                        </button>
+
+                        <img src={selectedPlace.image} alt={selectedPlace.name} />
+
+                        <div className="modal-details">
+
+                            {/* STEP 1: DETAILS */}
+                            {step === "details" && (
+                                <>
+                                    <h3>{selectedPlace.name}</h3>
+                                    <p>📍 {selectedPlace.location}</p>
+                                    <p>{selectedPlace.description}</p>
+                                    <h6>Best Time to Visit: {selectedPlace.bestTime}</h6>
+                                    <button
+                                        type="button"
+                                        className="place-btn enquiry-btn"
+                                        onClick={() => setStep("form")}
+                                    >
+                                        Enquire Now
+                                    </button>
+                                </>
+                            )}
+
+                            {/* STEP 2: ENQUIRY FORM */}
+                            {step === "form" && (
+                                <form onSubmit={handleSubmit}>
+                                    <h4>Enquiry for {selectedPlace.name}</h4>
+
+                                    <input type="text" className="form-control mb-2" placeholder="Your Name" required />
+
+                                    <input
+                                        type="tel"
+                                        className="form-control mb-2"
+                                        placeholder="10-digit Mobile Number"
+                                        pattern="[0-9]{10}"
+                                        required
+                                    />
+
+                                    <label className="form-label" htmlFor="travelDate">Travel Date</label>
+                                    <input id="travelDate" type="date" className="form-control mb-2" required />
+
+                                    <input
+                                        type="number"
+                                        className="form-control mb-3"
+                                        placeholder="Number of Persons"
+                                        min="1"
+                                        required
+                                    />
+
+                                    <button type="submit" className="place-btn enquiry-btn">
+                                        Submit
+                                    </button>
+                                    <button
+                                        type="button"
+                                        className="btn btn-link"
+                                        onClick={() => setStep("details")}
+                                    >
+                                        Back
+                                    </button>
+                                </form>
+                            )}
+
+                            {/* STEP 3: THANK YOU */}
+                            {step === "done" && (
+                                <div className="text-center">
+                                    <h3>✅ Thank You!</h3>
+                                    <p>Your enquiry form for {selectedPlace.name} is filled in.</p>
+                                    <p className="text-muted small">
+                                        Demo only: the details are not sent or saved yet.
+                                    </p>
+                                    <button type="button" className="place-btn enquiry-btn" onClick={closeModal}>
+                                        Close
+                                    </button>
+                                </div>
+                            )}
+
+                        </div>
+
+                    </div>
+                </div>
+            )}
 
         </>
     );

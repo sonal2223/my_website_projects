@@ -1,4 +1,4 @@
-
+import { useState } from "react";
 import banner3 from "../assets/banner3.jpg";
 import banner2 from "../assets/banner2.jpg";
 import banner1 from "../assets/banner1.jpg";
@@ -10,8 +10,22 @@ import hill3 from "../assets/hill3.jpg";
 import hill4 from "../assets/hill4.jpg";
 
 import "../assets/css/home.css";
+import "../assets/css/modal.css";
 
 const Home = () => {
+
+    const [selectedPlace, setSelectedPlace] = useState(null);
+    const [step, setStep] = useState("details");
+
+    const closeModal = () => {
+        setSelectedPlace(null);
+        setStep("details");
+    };
+
+    const handleSubmit = (e) => {
+        e.preventDefault();
+        setStep("done");
+    };
 
     const banners = [
         {
@@ -85,7 +99,6 @@ const Home = () => {
 
     return (
         <>
-            
 
             {/* HERO CAROUSEL */}
             <section id="home" className="hero-section">
@@ -132,10 +145,7 @@ const Home = () => {
 
                                             <p>{banner.subtitle}</p>
 
-                                            <a
-                                                href="#destinations"
-                                                className="primary-btn"
-                                            >
+                                            <a href="#destinations" className="primary-btn">
                                                 Explore Destinations
                                             </a>
 
@@ -222,9 +232,7 @@ const Home = () => {
 
                     <div className="section-heading">
                         <h2>Popular Hill Destinations</h2>
-                        <p>
-                            Explore beautiful places and plan your next trip.
-                        </p>
+                        <p>Explore beautiful places and plan your next trip.</p>
                     </div>
 
                     <div className="row g-4">
@@ -252,9 +260,13 @@ const Home = () => {
 
                                         <h5>Starting from {place.price}</h5>
 
-                                        <a href="#contact" className="destination-link">
+                                        <button
+                                            type="button"
+                                            className="destination-link modal-open-btn"
+                                            onClick={() => setSelectedPlace(place)}
+                                        >
                                             Explore More →
-                                        </a>
+                                        </button>
 
                                     </div>
 
@@ -276,9 +288,7 @@ const Home = () => {
 
                     <div className="section-heading">
                         <h2>Why Choose Us?</h2>
-                        <p>
-                            We make your travel experience comfortable and memorable.
-                        </p>
+                        <p>We make your travel experience comfortable and memorable.</p>
                     </div>
 
                     <div className="row g-4">
@@ -307,9 +317,115 @@ const Home = () => {
 
             </section>
 
-            
+            {/* DESTINATION MODAL */}
+            {selectedPlace && (
+                <div className="modal-overlay" onClick={closeModal}>
+                    <div className="modal-box" onClick={(e) => e.stopPropagation()}>
 
-            
+                        <button
+                            type="button"
+                            className="modal-close"
+                            aria-label="Close"
+                            onClick={closeModal}
+                        >
+                            ×
+                        </button>
+
+                        <img src={selectedPlace.image} alt={selectedPlace.name} />
+
+                        <div className="modal-details">
+
+                            {/* STEP 1: DETAILS */}
+                            {step === "details" && (
+                                <>
+                                    <h3>{selectedPlace.name}</h3>
+                                    <p>📍 {selectedPlace.location}</p>
+                                    <p>{selectedPlace.description}</p>
+                                    <h5>Starting from {selectedPlace.price}</h5>
+                                    <button
+                                        type="button"
+                                        className="primary-btn enquiry-btn"
+                                        onClick={() => setStep("form")}
+                                    >
+                                        Enquire Now
+                                    </button>
+                                </>
+                            )}
+
+                            {/* STEP 2: ENQUIRY FORM */}
+                            {step === "form" && (
+                                <form onSubmit={handleSubmit}>
+                                    <h4>Enquiry for {selectedPlace.name}</h4>
+
+                                    <input
+                                        type="text"
+                                        className="form-control mb-2"
+                                        placeholder="Your Name"
+                                        required
+                                    />
+
+                                    <input
+                                        type="tel"
+                                        className="form-control mb-2"
+                                        placeholder="10-digit Mobile Number"
+                                        pattern="[0-9]{10}"
+                                        required
+                                    />
+
+                                    <label className="form-label" htmlFor="travelDate">
+                                        Travel Date
+                                    </label>
+                                    <input
+                                        id="travelDate"
+                                        type="date"
+                                        className="form-control mb-2"
+                                        required
+                                    />
+
+                                    <input
+                                        type="number"
+                                        className="form-control mb-3"
+                                        placeholder="Number of Persons"
+                                        min="1"
+                                        required
+                                    />
+
+                                    <button type="submit" className="primary-btn enquiry-btn">
+                                        Submit
+                                    </button>
+                                    <button
+                                        type="button"
+                                        className="btn btn-link"
+                                        onClick={() => setStep("details")}
+                                    >
+                                        Back
+                                    </button>
+                                </form>
+                            )}
+
+                            {/* STEP 3: THANK YOU */}
+                            {step === "done" && (
+                                <div className="text-center">
+                                    <h3>✅ Thank You!</h3>
+                                    <p>Your enquiry form for {selectedPlace.name} is filled in.</p>
+                                    <p className="text-muted small">
+                                        Demo only: the details are not sent or saved yet.
+                                    </p>
+                                    <button
+                                        type="button"
+                                        className="primary-btn enquiry-btn"
+                                        onClick={closeModal}
+                                    >
+                                        Close
+                                    </button>
+                                </div>
+                            )}
+
+                        </div>
+
+                    </div>
+                </div>
+            )}
 
         </>
     );

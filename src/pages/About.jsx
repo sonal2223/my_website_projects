@@ -1,4 +1,4 @@
-
+import { useState } from "react";
 import { Link } from "react-router-dom";
 
 import hill1 from "../assets/hill1.jpg";
@@ -6,8 +6,46 @@ import hill2 from "../assets/hill2.jpg";
 import hill3 from "../assets/hill3.jpg";
 
 import "../assets/css/about.css";
+import "../assets/css/modal.css";
 
 const About = () => {
+
+    const [selectedPlace, setSelectedPlace] = useState(null);
+    const [step, setStep] = useState("details");
+
+    const closeModal = () => {
+        setSelectedPlace(null);
+        setStep("details");
+    };
+
+    const handleSubmit = (e) => {
+        e.preventDefault();
+        setStep("done");
+    };
+
+    const places = [
+        {
+            name: "Coorg",
+            location: "Karnataka, India",
+            image: hill1,
+            description: "Enjoy coffee plantations, misty hills and beautiful waterfalls.",
+            bestTime: "October – March"
+        },
+        {
+            name: "Darjeeling",
+            location: "West Bengal, India",
+            image: hill2,
+            description: "Visit tea gardens, ride the toy train and enjoy views of Kanchenjunga.",
+            bestTime: "March – May, October – December"
+        },
+        {
+            name: "Lonavala",
+            location: "Maharashtra, India",
+            image: hill3,
+            description: "Explore green valleys, forts, caves and monsoon waterfalls.",
+            bestTime: "June – February"
+        }
+    ];
 
     const features = [
         {
@@ -144,44 +182,7 @@ const About = () => {
                 </div>
             </section>
 
-            {/* WHY CHOOSE US */}
-            <section className="about-features">
-                <div className="container">
-
-                    <div className="about-heading">
-                        <span>WHY CHOOSE US</span>
-                        <h2>What Makes Hill Trails Special?</h2>
-                        <p>
-                            We want every journey to be simple,
-                            enjoyable and memorable.
-                        </p>
-                    </div>
-
-                    <div className="row g-4">
-
-                        {features.map((feature, index) => (
-                            <div className="col-lg-3 col-md-6" key={index}>
-
-                                <div className="about-feature-card">
-
-                                    <div className="about-feature-icon">
-                                        {feature.icon}
-                                    </div>
-
-                                    <h4>{feature.title}</h4>
-
-                                    <p>{feature.description}</p>
-
-                                </div>
-
-                            </div>
-                        ))}
-
-                    </div>
-
-                </div>
-            </section>
-
+            
             {/* EXPLORE PLACES */}
             <section className="about-gallery">
                 <div className="container">
@@ -197,29 +198,23 @@ const About = () => {
 
                     <div className="row g-4">
 
-                        <div className="col-md-4">
-                            <img
-                                src={hill1}
-                                alt="Mountain landscape"
-                                className="gallery-image"
-                            />
-                        </div>
+                        {places.map((place) => (
+                            <div className="col-md-4" key={place.name}>
+                                <button
+                                    type="button"
+                                    className="about-tile"
+                                    onClick={() => setSelectedPlace(place)}
+                                >
+                                    <img src={place.image} alt={place.name} />
 
-                        <div className="col-md-4">
-                            <img
-                                src={hill2}
-                                alt="Beautiful hills"
-                                className="gallery-image"
-                            />
-                        </div>
-
-                        <div className="col-md-4">
-                            <img
-                                src={hill3}
-                                alt="Green hill station"
-                                className="gallery-image"
-                            />
-                        </div>
+                                    <div className="about-tile-info">
+                                        <small>📍 {place.location}</small>
+                                        <h4>{place.name}</h4>
+                                        <span>View Details →</span>
+                                    </div>
+                                </button>
+                            </div>
+                        ))}
 
                     </div>
 
@@ -243,6 +238,100 @@ const About = () => {
 
                 </div>
             </section>
+
+            {/* DESTINATION MODAL */}
+            {selectedPlace && (
+                <div className="modal-overlay" onClick={closeModal}>
+                    <div className="modal-box" onClick={(e) => e.stopPropagation()}>
+
+                        <button
+                            type="button"
+                            className="modal-close"
+                            aria-label="Close"
+                            onClick={closeModal}
+                        >
+                            ×
+                        </button>
+
+                        <img src={selectedPlace.image} alt={selectedPlace.name} />
+
+                        <div className="modal-details">
+
+                            {/* STEP 1: DETAILS */}
+                            {step === "details" && (
+                                <>
+                                    <h3>{selectedPlace.name}</h3>
+                                    <p>📍 {selectedPlace.location}</p>
+                                    <p>{selectedPlace.description}</p>
+                                    <h6>Best Time to Visit: {selectedPlace.bestTime}</h6>
+                                    <button
+                                        type="button"
+                                        className="about-btn enquiry-btn"
+                                        onClick={() => setStep("form")}
+                                    >
+                                        Enquire Now
+                                    </button>
+                                </>
+                            )}
+
+                            {/* STEP 2: ENQUIRY FORM */}
+                            {step === "form" && (
+                                <form onSubmit={handleSubmit}>
+                                    <h4>Enquiry for {selectedPlace.name}</h4>
+
+                                    <input type="text" className="form-control mb-2" placeholder="Your Name" required />
+
+                                    <input
+                                        type="tel"
+                                        className="form-control mb-2"
+                                        placeholder="10-digit Mobile Number"
+                                        pattern="[0-9]{10}"
+                                        required
+                                    />
+
+                                    <label className="form-label" htmlFor="travelDate">Travel Date</label>
+                                    <input id="travelDate" type="date" className="form-control mb-2" required />
+
+                                    <input
+                                        type="number"
+                                        className="form-control mb-3"
+                                        placeholder="Number of Persons"
+                                        min="1"
+                                        required
+                                    />
+
+                                    <button type="submit" className="about-btn enquiry-btn">
+                                        Submit
+                                    </button>
+                                    <button
+                                        type="button"
+                                        className="btn btn-link"
+                                        onClick={() => setStep("details")}
+                                    >
+                                        Back
+                                    </button>
+                                </form>
+                            )}
+
+                            {/* STEP 3: THANK YOU */}
+                            {step === "done" && (
+                                <div className="text-center">
+                                    <h3>✅ Thank You!</h3>
+                                    <p>Your enquiry form for {selectedPlace.name} is filled in.</p>
+                                    <p className="text-muted small">
+                                        Demo only: the details are not sent or saved yet.
+                                    </p>
+                                    <button type="button" className="about-btn enquiry-btn" onClick={closeModal}>
+                                        Close
+                                    </button>
+                                </div>
+                            )}
+
+                        </div>
+
+                    </div>
+                </div>
+            )}
 
         </>
     );

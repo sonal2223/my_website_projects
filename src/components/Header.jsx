@@ -19,9 +19,7 @@ const Header = () => {
                     <NavLink to="/contact">Contact</NavLink>
                 </div>
 
-                <Link to="/contact" className="plan-btn">
-                    Plan My Trip
-                </Link>
+                
 
             </nav>
         </header>

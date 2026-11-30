@@ -1,6 +1,6 @@
-
 import { useState } from "react";
 import "../assets/css/contact.css";
+import "../assets/css/modal.css";
 
 const Contact = () => {
     const [formData, setFormData] = useState({
@@ -10,6 +10,8 @@ const Contact = () => {
         subject: "",
         message: ""
     });
+
+    const [sentName, setSentName] = useState("");
 
     const handleChange = (e) => {
         setFormData({
@@ -21,7 +23,7 @@ const Contact = () => {
     const handleSubmit = (e) => {
         e.preventDefault();
 
-        alert("Thank you! Your message has been submitted.");
+        setSentName(formData.name);
 
         setFormData({
             name: "",
@@ -45,17 +47,7 @@ const Contact = () => {
                 </div>
             </section>
 
-            {/* Contact Introduction */}
-            <section className="contact-intro">
-                <div className="container text-center">
-                    <span className="contact-subtitle">GET IN TOUCH</span>
-                    <h2>Let's Plan Your Next Adventure</h2>
-                    <p>
-                        Contact us for travel information, destination
-                        suggestions and trip planning assistance.
-                    </p>
-                </div>
-            </section>
+            
 
             {/* Contact Details and Form */}
             <section className="contact-section">
@@ -75,7 +67,7 @@ const Contact = () => {
                                     <span>📍</span>
                                     <div>
                                         <h5>Our Location</h5>
-                                        <p>Maharashtra, India</p>
+                                        <p> Pune Maharashtra, India</p>
                                     </div>
                                 </div>
 
@@ -83,7 +75,7 @@ const Contact = () => {
                                     <span>📧</span>
                                     <div>
                                         <h5>Email Address</h5>
-                                        <p>hello@example.com</p>
+                                        <p>sonal@gmail.com</p>
                                     </div>
                                 </div>
 
@@ -91,7 +83,7 @@ const Contact = () => {
                                     <span>📞</span>
                                     <div>
                                         <h5>Phone Number</h5>
-                                        <p>+91 98765 43210</p>
+                                        <p>+91 8262924381</p>
                                     </div>
                                 </div>
 
@@ -200,6 +192,29 @@ const Contact = () => {
                 </div>
             </section>
 
+            {/* Map */}
+            <section style={{ background: "#ffffff", padding: "50px 0" }}>
+                <div className="container">
+                    <h2
+                        className="text-center mb-4"
+                        style={{ color: "#174c36", fontWeight: "bold" }}
+                    >
+                        Find Us on the Map 📍
+                    </h2>
+
+                    <iframe
+    title="Lohagad Fort map"
+    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3778.9692571779533!2d73.473281510775!3d18.71019448234711!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bc2a9e5ec73dc55%3A0x40175d3a5814b5d!2sLohagad%20Fort%2C%20Lohagad%20Trek%20Rd%2C%20Lohagad%2C%20Maharashtra%20410401!5e0!3m2!1sen!2sin!4v1796017721623!5m2!1sen!2sin"
+    width="100%"
+    height="450"
+    style={{ border: 0, borderRadius: "8px" }}
+    allowFullScreen
+    loading="lazy"
+    referrerPolicy="strict-origin-when-cross-origin"
+></iframe>
+                </div>
+            </section>
+
             {/* Bottom CTA */}
             <section className="contact-cta">
                 <div className="container text-center">
@@ -207,6 +222,39 @@ const Contact = () => {
                     <p>Let's make your next travel experience unforgettable.</p>
                 </div>
             </section>
+
+            {/* THANK YOU MODAL */}
+            {sentName && (
+                <div className="modal-overlay" onClick={() => setSentName("")}>
+                    <div className="modal-box" onClick={(e) => e.stopPropagation()}>
+
+                        <button
+                            type="button"
+                            className="modal-close"
+                            aria-label="Close"
+                            onClick={() => setSentName("")}
+                        >
+                            ×
+                        </button>
+
+                        <div className="modal-details text-center">
+                            <h3>✅ Thank You, {sentName}!</h3>
+                            <p>Your message form is complete.</p>
+                            <p className="text-muted small">
+                                Demo only: the message is not sent or saved yet.
+                            </p>
+                            <button
+                                type="button"
+                                className="contact-submit-btn"
+                                onClick={() => setSentName("")}
+                            >
+                                Close
+                            </button>
+                        </div>
+
+                    </div>
+                </div>
+            )}
         </>
     );
 };
